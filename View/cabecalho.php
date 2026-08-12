@@ -6,12 +6,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghidorah Comics</title>
      <link rel="icon" type="image/png" href="../Imagens/Icones/Logotipo_Ghidorah_Comics_ICO.ico">
-     <link ="stylesheet" href="../CSS/style.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
-<body >
-    <header style="margin-bottom: 7%;">
-   <nav class="navbar navbar-dark bg-dark fixed-top">
+<body  class="bg-dark text-light ">
+    <header style="margin-bottom: 125px;">
+   <nav class="navbar navbar-dark bg-black fixed-top">
   <div class="container-fluid">
      <a class="navbar-brand" href="index.php">
       <img src="../Imagens/Logotipos/Logotipo_Ghidorah_Comics.png" alt="Logo" width="10%" class="d-inline-block align-text-top">
@@ -72,12 +73,5 @@
     </div>
   </div>
 </nav>
-</header>
-
-
-</body>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-
-</html>
+</header>

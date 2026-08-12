@@ -13,7 +13,7 @@
 
         //Métodos de Cadastramento
             //Método de Cadastro do Administrador (ADM)
-            public function cadastrarAdm(Conexao $conexao, string $nome, string $dataNascimento, string $cpf, string $email, string $senha, int $codigoEndereco)
+            public function cadastrarAdm(Conexao $conexao, string $nome, string $dataNascimento, string $cpf, string $tipo, string $email, string $senha, int $codigoEndereco)
             {
                 try{
 
@@ -21,8 +21,8 @@
                     $conn = $conexao->conectar();
 
                     //Adicionando o comando de inserção dos dados...
-                    $sql = "Insert into administrador(codigo, nome, dataNascimento, cpf, email, senha, codigoEndereco)
-                    values('', '$nome', '$dataNascimento', '$cpf', '$email', '$senha', '$codigoEndereco')";
+                    $sql = "Insert into administrador(codigo, nome, dataNascimento, cpf, tipo, email, senha, codigoEndereco)
+                    values('', '$nome', '$dataNascimento', '$cpf', '$tipo', '$email', '$senha', '$codigoEndereco')";
 
                     //Executando o comando de inserção de dados...
                     $result = mysqli_query($conn, $sql);
@@ -95,7 +95,7 @@
 
             // -----------------------------------------------------------------------------------------------------------------------------------------------------
             //Método de Cadastro do Cliente
-            public function cadastrarCliente(Conexao $conexao, string $nome, string $cpf, string $dataNascimento, string $telefone, string $email, string $senha, int $codigoEndereco)
+            public function cadastrarCliente(Conexao $conexao, string $nome, string $cpf, string $dataNascimento, string $telefone, string $tipo, string $email, string $senha, int $codigoEndereco)
             {
                 try{
 
@@ -103,8 +103,8 @@
                     $conn = $conexao->conectar();
 
                     //Adicionando o comando de inserção dos dados...
-                    $sql = "Insert into cliente(codigo, nome, cpf, dataNascimento, telefone, email, senha, codigoEndereco)
-                    values('', '$nome', '$cpf', '$dataNascimento', '$telefone', '$email', '$senha', '$codigoEndereco')";
+                    $sql = "Insert into cliente(codigo, nome, cpf, dataNascimento, telefone, tipo, email, senha, codigoEndereco)
+                    values('', '$nome', '$cpf', '$dataNascimento', '$telefone', '$tipo', '$email', '$senha', '$codigoEndereco')";
 
                     //Executando o comando de inserção de dados...
                     $result = mysqli_query($conn, $sql);

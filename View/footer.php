@@ -1,16 +1,9 @@
 <?php
     namespace Projeto\ti23t;
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="icon" type="image/png" href="../Imagens/Icones/Logotipo_Ghidorah_Comics_ICO.ico">
-     <link href="stylesheet" href="../CSS/style.css">
-</head>
 
-<footer class="bg-dark text-white pt-5 pb-4">
+
+<footer class="bg-black text-white pt-5 pb-4">
 
 
 <div class="container text-center text-md-start">
@@ -168,7 +161,11 @@
     rel="stylesheet"
 />
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYjWjVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous">
+</script>
 
+</body>
 </html>

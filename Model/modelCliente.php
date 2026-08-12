@@ -13,13 +13,14 @@
         private string $cpf;
         private string $dataNascimento;
         private string $telefone;
+        private string $tipo;
         private string $email;
         private string $senha;
         private int $codigoEndereco;
 
         //Construtor de Instanciamento das Variáveis
         public function __construct(int $codigo, string $nome, string $cpf, string $dataNascimento,
-                                    string $telefone, string $email, string $senha, int $codigoEndereco)
+                                    string $tipo, string $email, string $senha, int $codigoEndereco)
         {
             //Instanciando as variáveis...
             $this->codigo         = $codigo;

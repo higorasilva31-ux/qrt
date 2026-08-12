@@ -29,15 +29,12 @@
 ?>
 
 <!-- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
-<!-- Página de Cadastramento do Compra  -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghidorah Comics</title>
-</head>
-<body>
+
+
+    <?php
+        require_once '../DAO/acesso.php';
+        verificarNivel(1); // Só moderadores e admins podem acessar
+    ?>
 
     <!-- Conteúdo Principal da Página de Cadastramento do Compra (MAIN) -->
     <main>
@@ -70,7 +67,7 @@
 
             <!-- ------------------------------------------------------------------- -->
             <!-- Botão de Cadastramento do Categoria -->
-            <button type="submit" class="botao-cadastro">Cadastrar
+            <button type="submit" class="btn btn-outline-success">Cadastrar
                 <?php
 
                     //Verificando se todos os campos foram preenchidos...
@@ -116,7 +113,7 @@
 
         
         <!-- Botão de Voltar -->
-        <a href="../index.php" class="botao-voltar">Voltar</a>
+         <button type="button" href="index.php" class="btn btn-outline-danger">Voltar</button>
         
     </main>
     <!-- Fim do Conteúdo Principal da Página de Cadastramento do Administrador (MAIN) -->
@@ -126,6 +123,3 @@
     include('footer.php');
 
     ?>
-</body>
-</html>
-<!-- Fim da Página de Cadastramento do Administrador (ADM) -->

@@ -63,7 +63,7 @@
 
             <!-- ------------------------------------------------------------------- -->
             <!-- Botão de Acesso à Conta do Cliente -->
-            <button type="submit" class="botao-login">Entrar
+            <button type="submit" class="btn btn-outline-success">Entrar
                 <?php
 
                     //Verficando se todos os campos foram preenchidos...
@@ -109,10 +109,17 @@
 
         <!-- Botão de Voltar -->
         <a href="../areaLogin.php" class="botao-voltar">Voltar</a>
+        <button type="button" href="index.php" class="btn btn-outline-danger">Voltar</button>
 
+        <?php
+     //Incluindo o cabeçalho...
+    include('footer.php');
+
+    ?>
     </main>
     <!-- Fim do Conteúdo Principal da Página de Login do Cliente (MAIN) -->
 
+     
 </body>
 </html>
 <!-- Fim da Página de Login do Cliente -->

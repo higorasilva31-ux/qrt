@@ -32,21 +32,19 @@
 ?>
 
 <!-- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
-<!-- Página de Cadastramento do Administrador (ADM) -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghidorah Comics</title>
-</head>
+
 <body>
-<div class="tela-escura">
+    <?php
+        require_once '../DAO/acesso.php';
+        verificarNivel(1); // Só moderadores e admins podem acessar
+    ?>
+
+    <div>
     <!-- Conteúdo Principal da Página de Cadastramento do Administrador (MAIN) -->
     <main>
 
         <!-- Formulário de Informações de Cadastramento do Administrador -->
-        <form method="POST" style="width: 20%; margin: 1%"  >
+        <form method="POST" style="width: 20%; margin: 1%">
 
             <!-- Campos de Informações do Administrador -->
             <!-- Campo: Nome do Administrador -->
@@ -103,7 +101,7 @@
 
             <!-- ------------------------------------------------------------------- -->
             <!-- Botão de Cadastramento do Administrador -->
-            <button type="submit" class="botao-cadastro">Registrar-se
+            <button type="submit" class="btn btn-outline-success">Registrar-se
                 <?php
 
                     //Verificando se todos os campos foram preenchidos...
@@ -196,7 +194,7 @@
 
             <!-- ------------------------------------------------------------------- -->
             <!-- Botão de Cadastramento do Endereço -->
-            <button type="submit" class="botao-cadastrar">Cadastrar Endereço
+           <button type="button" class="btn btn-outline-success">Cadastrar Endereço
                 <?php
 
                     //Verificando se todos os campos foram preenchidos...
@@ -245,7 +243,7 @@
         <!-- Fim do Formulário de Informações de Cadastramento do Endereço -->
         
         <!-- Botão de Voltar -->
-        <button type="button" href="../index.php" class="btn btn-outline-light">Light</button>
+        <button type="button" href="../index.php" class="btn btn-outline-danger">Voltar</button>
         
     </main>
 
@@ -256,6 +254,3 @@
     include('footer.php');
 
     ?>
-</body>
-</html>
-<!-- Fim da Página de Cadastramento do Administrador (ADM) -->

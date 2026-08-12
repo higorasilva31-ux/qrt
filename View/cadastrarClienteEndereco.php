@@ -32,15 +32,11 @@
 ?>
 
 <!-- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
-<!-- Página de Cadastramento do Cliente -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghidorah Comics</title>
-</head>
-<body>
+
+    <?php
+        require_once '../DAO/acesso.php';
+        verificarNivel(1); // Só moderadores e admins podem acessar
+    ?>
 
     <!-- Conteúdo Principal da Página de Cadastramento do Cliente (MAIN) -->
     <main>
@@ -80,6 +76,12 @@
                 <div id="informacao-email" class="form-text">Nunca compartilharemos seu e-mail com mais ninguém.</div>
             </div>
 
+            <!-- Campo: Tipo de Conta -->
+            <div class="mb-3">
+                <label  class="form-label">Tipo: </label>
+                <input type="text" class="form-control" name="tipo" id="tipo" placeholder="ex: Cliente." >
+            </div>
+
             <!-- Campo: Senha do Cliente -->
             <div class="mb-3">
                 <label  class="form-label">Senha: </label>
@@ -103,7 +105,7 @@
 
             <!-- ------------------------------------------------------------------- -->
             <!-- Botão de Cadastramento do Cliente -->
-            <button type="submit" class="botao-cadastro">Registrar-se
+            <button type="submit" class="btn btn-outline-success">Registrar-se
                 <?php
 
                     //Verificando se todos os campos foram preenchidos...
@@ -197,7 +199,7 @@
 
             <!-- ------------------------------------------------------------------- -->
             <!-- Botão de Cadastramento do Endereço -->
-            <button type="submit" class="botao-cadastrar">Cadastrar Endereço
+            <button type="submit" class="btn btn-outline-success">Cadastrar Endereço
                 <?php
 
                     //Verificando se todos os campos foram preenchidos...
@@ -246,7 +248,7 @@
         <!-- Fim do Formulário de Informações de Cadastramento do Endereço -->
         
         <!-- Botão de Voltar -->
-        <a href="../index.php" class="botao-voltar">Voltar</a>
+         <button type="button" href="index.php" class="btn btn-outline-danger">Voltar</button>
         
     </main>
     <!-- Fim do Conteúdo Principal da Página de Cadastramento do Cliente (MAIN) -->
@@ -256,6 +258,3 @@
     include('footer.php');
 
     ?>
-</body>
-</html>
-<!-- Fim da Página de Cadastramento do Cliente -->
