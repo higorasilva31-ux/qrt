@@ -1,0 +1,6 @@
+.tela-escura{
+    background-color: #343a40;
+    color: white;
+    min-height: 100vh;
+    width: 100%;
+}
