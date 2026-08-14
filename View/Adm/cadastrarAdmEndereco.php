@@ -1,19 +1,19 @@
 <?php
 
     //Nome do Projeto
-    namespace Projeto\ti23t\View;
+    namespace Projeto\ti23t\View\Adm;
 
     //Iniciando a sessão para armazenar os dados...
     session_start();
 
     //Incluindo o cabeçalho...
-    include('cabecalho.php');
+    include('../Includes/cabecalho.php');
 
     //Conectando a DAO, Model e os arquivos deles...
-    require_once('../DAO/conexao.php');
-    require_once('../DAO/cadastrar.php');
-    require_once('../Model/modelAdm.php');
-    require_once('../Model/modelEndereco.php');
+    require_once('../../DAO/conexao.php');
+    require_once('../../DAO/cadastrar.php');
+    require_once('../../Model/modelAdm.php');
+    require_once('../../Model/modelEndereco.php');
     
     //Acessando as classes "Conexao" e "Cadastrar" da DAO...
     use Projeto\ti23t\DAO\Conexao;
@@ -34,10 +34,6 @@
 <!-- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
 
 <body>
-    <?php
-        require_once '../DAO/acesso.php';
-        verificarNivel(1); // Só moderadores e admins podem acessar
-    ?>
 
     <div>
     <!-- Conteúdo Principal da Página de Cadastramento do Administrador (MAIN) -->
@@ -105,19 +101,20 @@
                 <?php
 
                     //Verificando se todos os campos foram preenchidos...
-                    if((isset($_POST['nome'])) && (isset($_POST['dataNascimento'])) && (isset($_POST['cpf'])) && (isset($_POST['email'])) && (isset($_POST['codigoEndereco'])))
+                    if((isset($_POST['nome'])) && (isset($_POST['dataNascimento'])) && (isset($_POST['cpf'])) && (isset($_POST['tipo'])) && (isset($_POST['email'])) && (isset($_POST['codigoEndereco'])))
                     {
                         //Se todos os campos forem preenchidos corretamente...
                         //Coletando e armazenando os dados de cadastro informados...
                         $nome = $_POST['nome'];
                         $dataNascimento = $_POST['dataNascimento'];
                         $cpf = $_POST['cpf'];
+                        $tipo = $_POST['tipo'];
                         $email = $_POST['email'];
                         $senha = $_POST['senha'];
                         $codigoEndereco = $_POST['codigoEndereco'];
 
                         //Inserindo os dados...
-                        $mensagemAdm = $inserir->cadastrarAdm($conexao, $nome, $dataNascimento, $cpf, $email, $senha, $codigoEndereco);
+                        $mensagemAdm = $inserir->cadastrarAdm($conexao, $nome, $dataNascimento, $cpf, $tipo, $email, $senha, $codigoEndereco);
 
                     }//Fim da verificação de preenchimento dos campos
 
@@ -130,7 +127,7 @@
             <?php
 
                 //Verificando se todos os campos foram preenchidos...
-                if((isset($_POST['nome'])) && (isset($_POST['dataNascimento'])) && (isset($_POST['cpf'])) && (isset($_POST['email'])) && (isset($_POST['senha'])) && (isset($_POST['codigoEndereco'])))
+                if((isset($_POST['nome'])) && (isset($_POST['dataNascimento'])) && (isset($_POST['cpf'])) && (isset($_POST['tipo'])) && (isset($_POST['email'])) && (isset($_POST['senha'])) && (isset($_POST['codigoEndereco'])))
                 {
                     //Se todos os campos foram preenchidos...
                     //Realizando o cadastro...
@@ -157,31 +154,31 @@
             <!-- Campo: Endereço -->
             <div class="mb-3">
                 <label class="form-label">Endereço: </label>
-                <input type="text" class="form-control" name="endereco" id="endereco" placeholder="ex: Rua Aldino Pinnotti." >
+                <input type="text" class="form-control" name="endereco" id="endereco" placeholder="ex: Avenida Yojiro Takaoka." >
             </div>
 
             <!-- Campo: CEP do Endereço -->
             <div class="mb-3">
                 <label class="form-label">CEP: </label>
-                <input type="float" class="form-control" name="cep" id="cep" minlength="9" maxlength="9" placeholder="ex: 09123-456." >
+                <input type="float" class="form-control" name="cep" id="cep" minlength="9" maxlength="9" placeholder="ex: 06542-005." >
             </div>
 
             <!-- Campo: Número do Endereço -->
             <div class="mb-3">
                 <label class="form-label">Número: </label>
-                <input type="int" class="form-control" name="numero" id="numero" placeholder="ex: 165.">
+                <input type="int" class="form-control" name="numero" id="numero" placeholder="ex: 3229.">
             </div>
 
             <!-- Campo: Bairro -->
             <div class="mb-3">
                 <label  class="form-label">Bairro: </label>
-                <input type="text" class="form-control" name="bairro" id="bairro" placeholder="ex: Paço." >
+                <input type="text" class="form-control" name="bairro" id="bairro" placeholder="ex: Alphaville." >
             </div>
 
             <!-- Campo: Cidade -->
             <div class="mb-3">
                 <label  class="form-label">Cidade: </label>
-                <input type="text" class="form-control" name="cidade" id="cidade" placeholder="ex: São Bernardo do Campo." >
+                <input type="text" class="form-control" name="cidade" id="cidade" placeholder="ex: Barueri." >
             </div>
 
             <!-- Campo: Senha do Cliente -->
@@ -194,7 +191,7 @@
 
             <!-- ------------------------------------------------------------------- -->
             <!-- Botão de Cadastramento do Endereço -->
-           <button type="button" class="btn btn-outline-success">Cadastrar Endereço
+            <button type="submit" class="btn btn-outline-success">Cadastrar Endereço
                 <?php
 
                     //Verificando se todos os campos foram preenchidos...
@@ -249,8 +246,10 @@
 
     </div>
     <!-- Fim do Conteúdo Principal da Página de Cadastramento do Administrador (MAIN) -->
-     <?php
-     //Incluindo o cabeçalho...
-    include('footer.php');
+    
+    <?php
+
+        //Incluindo o rodapé...
+        include('../Includes/footer.php');
 
     ?>

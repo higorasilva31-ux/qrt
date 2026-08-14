@@ -27,7 +27,7 @@
                     //Executando o comando de inserção de dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -36,7 +36,7 @@
                     if($result){
 
                         //Se a inserção de dados for concluída...
-                        return "<br><br> Os dados do administrador foram inseridos com sucesso. O cadastro foi concluído!";
+                        return "<br><br>Os dados do administrador foram inseridos com sucesso. O cadastro foi concluído!";
 
                     }//Fim do if
 
@@ -68,7 +68,7 @@
                     //Executando o comando de inserção de dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -77,7 +77,7 @@
                     if($result){
 
                         //Se a inserção de dados for concluída...
-                        return "<br><br> Os dados da categoria foram inseridos com sucesso. O cadastro foi concluído!";
+                        return "<br><br>Os dados da categoria foram inseridos com sucesso. O cadastro foi concluído!";
 
                     }//Fim do if
 
@@ -109,7 +109,7 @@
                     //Executando o comando de inserção de dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -118,7 +118,7 @@
                     if($result){
 
                         //Se a inserção de dados for concluída...
-                        return "<br><br> Os dados do cliente foram inseridos com sucesso. O cadastro foi concluído!";
+                        return "<br><br>Os dados do cliente foram inseridos com sucesso. O cadastro foi concluído!";
 
                     }//Fim do if
 
@@ -144,13 +144,13 @@
                     $conn = $conexao->conectar();
 
                     //Adicionando o comando de inserção dos dados...
-                    $sql = "Insert into compra(codigo, nome, quantidadeItem, codigoItem, codigoFormaPagamento)
+                    $sql = "Insert into compra(codigo, quantidadeItem, codigoItem, codigoFormaPagamento)
                     values('', '$quantidadeItem', '$codigoItem', '$codigoFormaPagamento')";
 
                     //Executando o comando de inserção de dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -159,7 +159,7 @@
                     if($result){
 
                         //Se a inserção de dados for concluída...
-                        return "<br><br> Os dados da compra foram inseridos com sucesso. O cadastro foi concluído!";
+                        return "<br><br>Os dados da compra foram inseridos com sucesso. O cadastro foi concluído!";
 
                     }//Fim da Verificação
 
@@ -191,7 +191,7 @@
                     //Executando o comando de inserção de dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -200,7 +200,7 @@
                     if($result){
 
                         //Se a inserção de dados for concluída...
-                        return "<br><br> Os dados do endereço foram inseridos com sucesso. O cadastro foi concluído!";
+                        return "<br><br>Os dados do endereço foram inseridos com sucesso. O cadastro foi concluído!";
 
                     }//Fim do if
 
@@ -218,7 +218,7 @@
 
             // -----------------------------------------------------------------------------------------------------------------------------------------------------
             //Método de Cadastro do Fabricante
-            public function cadastrarFabricante(Conexao $conexao, string $nome, float $cnpj, string $dataFabricacao, string $dataEnvio)
+            public function cadastrarFabricante(Conexao $conexao, string $nome, string $cnpj, string $dataFabricacao, string $dataEnvio)
             {
                 try{
 
@@ -232,7 +232,7 @@
                     //Executando o comando de inserção de dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -241,7 +241,7 @@
                     if($result){
 
                         //Se a inserção de dados for concluída...
-                        return "<br><br> Os dados do fabricante foram inseridos com sucesso. O cadastro foi concluído!";
+                        return "<br><br>Os dados do fabricante foram inseridos com sucesso. O cadastro foi concluído!";
                         
                     }//Fim do if
 
@@ -273,7 +273,7 @@
                     //Executando o comando de inserção de dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -282,7 +282,7 @@
                     if($result){
 
                         //Se a inserção de dados for concluída...
-                        return "<br><br> Os dados da compra foram inseridos com sucesso. O cadastro foi concluído!";
+                        return "<br><br>Os dados da forma de pagamento foram inseridos com sucesso. O cadastro foi concluído!";
 
                     }//Fim da Verificação
 
@@ -300,7 +300,7 @@
             
             // -----------------------------------------------------------------------------------------------------------------------------------------------------
             //Método de Cadastro do Item
-            public function cadastrarItem(Conexao $conexao, string $nome, string $descricao, float $preco, string $dataEnvio, int $codigoAdministrador, int $codigoFabricante)
+            public function cadastrarItem(Conexao $conexao, string $nome, string $descricao, string $imagem, float $preco, string $dataEnvio, int $codigoAdministrador, int $codigoFabricante)
             {
                 try{
 
@@ -308,13 +308,13 @@
                     $conn = $conexao->conectar();
 
                     //Adicionando o comando de inserção dos dados...
-                    $sql = "Insert into item(codigo, nome, descricao, preco, dataEnvio, codigoAdministrador, codigoFabricante)
-                    values('', '$nome', '$descricao', '$$preco', '$dataEnvio', '$codigoAdministrador', '$codigoFabricante')";
+                    $sql = "Insert into item(codigo, nome, descricao, 'imagem', preco, dataEnvio, codigoAdministrador, codigoFabricante)
+                    values('', '$nome', '$descricao', '$imagem', '$preco', '$dataEnvio', '$codigoAdministrador', '$codigoFabricante')";
 
                     //Executando o comando de inserção de dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -323,7 +323,7 @@
                     if($result){
 
                         //Se a inserção de dados for concluída...
-                        return "<br><br> Os dados do item foram inseridos com sucesso. O cadastro foi concluído!";
+                        return "<br><br>Os dados do item foram inseridos com sucesso. O cadastro foi concluído!";
 
                     }//Fim do if
 

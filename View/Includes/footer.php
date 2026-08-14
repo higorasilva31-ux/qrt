@@ -1,5 +1,8 @@
 <?php
-    namespace Projeto\ti23t;
+
+    //Nome do Projeto
+    namespace Projeto\ti23t\Includes;
+    
 ?>
 
 
@@ -63,7 +66,7 @@
             </h5>
 
             <p>
-                <a href="#" class="text-white text-decoration-none">
+                <a href="../Publico/loginCliente.php" class="text-white text-decoration-none">
                     Minha conta
                 </a>
             </p>
@@ -81,7 +84,7 @@
             </p>
 
             <p>
-                <a href="#" class="text-white text-decoration-none">
+                <a href="../contatenos.php" class="text-white text-decoration-none">
                     Contato
                 </a>
             </p>
@@ -102,12 +105,12 @@
 
             <p>
                 <i class="fas fa-envelope me-3"></i>
-                contato@ghidorahcomics.com
+                support@ghidorahcomics.com
             </p>
 
             <p>
                 <i class="fas fa-phone me-3"></i>
-                (11) 952164455 
+                (11) 91234-5678
             </p>
 
         </div>

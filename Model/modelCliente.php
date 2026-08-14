@@ -19,7 +19,7 @@
         private int $codigoEndereco;
 
         //Construtor de Instanciamento das Variáveis
-        public function __construct(int $codigo, string $nome, string $cpf, string $dataNascimento,
+        public function __construct(int $codigo, string $nome, string $cpf, string $dataNascimento, string $telefone,
                                     string $tipo, string $email, string $senha, int $codigoEndereco)
         {
             //Instanciando as variáveis...

@@ -13,30 +13,47 @@
 
         //Métodos de Login
             //Método de Login do Administrador (ADM)
-            public function loginAdm(Conexao $conexao, string $email, string $senha)
+            public function loginAdm(Conexao $conexao, string $tipo, string $email, string $senha)
             {
                 try{
 
                     //Abrindo a conexão com o banco de dados...
                     $conn = $conexao->conectar();
 
-                    //Verificando o e-mail e a senha que foram informados...
-                    if(($_POST['email'] == $email) && ($_POST['senha'] == $senha))
+                    //Consultando o e-mail informado do administrador...
+                    $sql = "select * from administrador where email ='$email'";
+
+                    //Executando o comando de consulta dos dados para realizar o login...
+                    $result = mysqli_query($conn, $sql);
+
+                    //Fechando a conexão com o banco de dados...
+                    mysqli_close($conn);
+
+                    // ------------------------------------------------------------------------------
+
+                    //Consultando os dados no banco de dados...
+                    while($dados = mysqli_fetch_Array($result))
                     {
-                        //Se o e-mail e a senha forem encontrados e estiverem corretos...
-                        return 1;
+                        //Verificando se os dados informados são válidos e compatíveis com os dados do administrador...
+                        if(($dados['tipo'] == $tipo) && ($dados['email'] == $email) && ($dados['senha'] == $senha))
+                        {
 
-                    }else{
+                            //Se os dados estiverem corretos e forem compativéis com os que foram cadastrados no banco de dados...
+                            return "Login realizado com sucesso! <br>Bem vindo!";
 
-                        //Se o e-mail e/ou a senha estiverem incorretos...
-                        return "Erro! E-mail ou senha incorretos!";
+                        }else{
 
-                    }//Fim da verificação do e-mail e da senha
+                            //Se algum dado estiver incorreto...
+                            return "Erro! E-mail ou senha incorretos!";
+
+                        }//Fim da verificação
+
+                    }//Fim do while
 
                 }catch(Exception $erro){
 
-                    //Se algo falhar na realização do login...
-                    echo "Erro! Não foi possível fazer login!<br><br>$erro";
+                    //Se o login falhar...
+                    return "Erro! Não foi possível realizar o login. Tente novamente mais tarde! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -44,34 +61,52 @@
 
             // -----------------------------------------------------------------------------------------------------------------------------------------------------
             //Método de Login do Cliente
-            public function loginCliente(Conexao $conexao, string $email, string $senha)
+            public function loginCliente(Conexao $conexao, string $tipo, string $email, string $senha)
             {
                 try{
 
                     //Abrindo a conexão com o banco de dados...
                     $conn = $conexao->conectar();
 
-                    //Verificando o e-mail e a senha que foram informados...
-                    if(($_POST['email'] == $email) && ($_POST['senha']  == $senha))
+                    //Consultando o e-mail informado do cliente...
+                    $sql = "select * from cliente where email ='$email'";
+
+                    //Executando o comando de consulta dos dados para realizar o login...
+                    $result = mysqli_query($conn, $sql);
+
+                    //Fechando a conexão com o banco de dados...
+                    mysqli_close($conn);
+
+                    // ------------------------------------------------------------------------------
+
+                    //Consultando os dados no banco de dados...
+                    while($dados = mysqli_fetch_Array($result))
                     {
-                        //Se o e-mail e a senha forem encontrados e estiverem corretos...
-                        return 1;
+                        //Verificando se os dados informados são válidos e compatíveis com os dados do cliente...
+                        if(($dados['tipo'] == $tipo) && ($dados['email'] == $email) && ($dados['senha'] == $senha))
+                        {
 
-                    }else{
+                            //Se os dados estiverem corretos e forem compativéis com os que foram cadastrados no banco de dados...
+                            return "Login realizado com sucesso! <br>Bem vindo!";
 
-                        //Se o e-mail e/ou a senha estiverem incorretos...
-                        return "Erro! E-mail ou senha incorretos!";
+                        }else{
 
-                    }//Fim da verificação do e-mail e da senha
+                            //Se algum dado estiver incorreto...
+                            return "Erro! E-mail ou senha incorretos!";
+                            
+                        }//Fim da verificação
+
+                    }//Fim do while
 
                 }catch(Exception $erro){
 
-                    //Se algo falhar na realização do login...
-                    echo "Erro! Não foi possível fazer login!<br><br>$erro";
+                    //Se o login falhar...
+                    return "Erro! Não foi possível realizar o login. Tente novamente mais tarde! <br><br>$erro";
 
                 }//Fim do try_catch
 
-            }//Fim do Método de Login do Cliente
+            }//Fim do Método de Login do Administrador (ADM)
+
 
         //Fim dos Métodos de Login
     }//Fim da Classe: Login

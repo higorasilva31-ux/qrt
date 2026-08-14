@@ -1,10 +1,10 @@
 <?php
 
     //Nome do Projeto
-    namespace Projeto\ti23t;
+    namespace Projeto\ti23t\View;
 
     //Incluindo o cabeçalho...
-    include('cabecalho.php');
+    include('Includes/cabecalho.php');
 
 ?>
 
@@ -18,46 +18,66 @@
     <title>Ghidorah Comics</title>
 </head>
 <body>
-
-    <!-- Conteúdo Principal da Página Inicial (MAIN) -->
+    
+    <!-- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+    <!-- Conteúdo Principal da Tela Inicial (MAIN) -->
     <main>
+    <body class="bg-dark text-light">
 
-        <!-- Botões de Redirecionamento -->
-        <a href="areaLogin.php"><button type="button" class="btn btn-outline-dark">Área de Login</button></a>
-        <a href="atualizarAdm.php"><button class="botao-redirecionamento">Atualizar Administrador</button></a>
-        <a href="atualizarCategoria.php"><button class="botao-redirecionamento">Atualizar Categoria</button></a>
-        <a href="atualizarCliente.php"><button class="botao-redirecionamento">Atualizar Cliente</button></a>
-        <a href="atualizarCompra.php"><button class="botao-redirecionamento">Atualizar Compra</button></a>
-        <a href="atualizarFormaPagamento.php"><button class="botao-redirecionamento">Atualizar Forma de Pagamento</button></a>
-        <a href="atualizarItemFabricante.php"><button class="botao-redirecionamento">Atualizar Item</button></a>
-        <a href="cadastrarAdmEndereco.php"><button class="botao-redirecionamento">Cadastrar Administrador</button></a>
-        <a href="consultarAdm.php"><button class="botao-redirecionamento">Consultar Administrador</button></a>
-        <a href="excluirAdm.php"><button class="botao-redirecionamento">Excluir Administrador</button></a>
-        <a href="cadastrarCategoria.php"><button class="botao-redirecionamento">Cadastrar Categoria</button></a>
-        <a href="consultarCategoria.php"><button class="botao-redirecionamento">Consultar Categoria</button></a>
-        <a href="excluirCategoria.php"><button class="botao-redirecionamento">Excluir Categoria</button></a>
-        <a href="cadastrarClienteEndereco.php"><button class="botao-redirecionamento">Cadastrar Cliente</button></a>
-        <a href="consultarCliente.php"><button class="botao-redirecionamento">Consultar Cliente</button></a>
-        <a href="excluirCliente.php"><button class="botao-redirecionamento">Excluir Cliente</button></a>
-        <a href="cadastrarCompra.php"><button class="botao-redirecionamento">Cadastrar Compra</button></a>
-        <a href="consultarCompra.php"><button class="botao-redirecionamento">Consultar Compra</button></a>
-        <a href="excluirCompra.php"><button class="botao-redirecionamento">Excluir Compra</button></a>
-        <a href="cadastrarFormaPagamento.php"><button class="botao-redirecionamento">Cadastrar Forma de Pagamento</button></a>
-        <a href="consultarFormaPagamento.php"><button class="botao-redirecionamento">Consultar Forma de Pagamento</button></a>
-        <a href="excluirFormaPagamento.php"><button class="botao-redirecionamento">Excluir Forma de Pagamento</button></a>
-        <a href="cadastrarItemFabricante.php"><button class="botao-redirecionamento">Cadastrar Item</button></a>
-        <a href="consultarItem.php"><button class="botao-redirecionamento">Consultar Item</button></a>
-        <a href="excluirItem.php"><button class="botao-redirecionamento">Excluir Item</button></a>
+    <div class="container min-vh-100 d-flex justify-content-center align-items-center">
+
+        <div class="text-center">
+
+            <h1 class="display-3 fw-bold mb-3">
+                Ghidorah Comics
+            </h1>
+
+            <p class="lead text-secondary mb-5">
+                Seu universo de quadrinhos começa aqui.
+            </p>
+
+            <h4 class="mb-4">
+                Como deseja continuar?
+            </h4>
+
+           <div class="d-flex justify-content-center gap-3 mb-3">
+
+    <a href="Publico/loginAdm.php" class="btn btn-light btn-lg px-5">
+        Login
+    </a>
+
+    <a href="Publico/loginCliente.php" class="btn btn-outline-light btn-lg px-5">
+        Cadastro
+    </a>
+
+</div>
+
+<div>
+    <a href="" class="btn btn-outline-secondary btn-sm px-4">
+        Entrar como convidado
+    </a>
+</div>
+
+        </div>
+
+    </div>
+
+</body>
+
         
-
     </main>
-    <!-- Conteúdo Principal da Página Inicial (MAIN) -->
+    <!-- Fim do Conteúdo Principal da Tela Inicial (MAIN) -->
 
+    <!-- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+    <!-- Rodapé (FOOTER) -->
     <?php
-     //Incluindo o cabeçalho...
-    include('footer.php');
+
+        //Incluindo o rodapé (footer)...
+        include('Includes/footer.php');
 
     ?>
-</body>
+    <!-- Fim do Rodapé (FOOTER) -->
+
+
 </html>
 <!-- Fim da Tela Inicial -->

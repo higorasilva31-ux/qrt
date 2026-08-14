@@ -26,7 +26,7 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -40,15 +40,14 @@
                     }else{
 
                         //Se a atualização falhar...
-                        return "<br><br>Erro! Não foi possível realizar a atualização dos dados!";
+                        return "<br><br>Erro ao atualizar os dados! Verifique o código informado.";
                     
                     }//Fim da verificação
 
                 }catch(Exception $erro){
 
                     //Se a atualização falhar...
-                    echo "Erro! Algo falhou na atualização dos dados do administrador.";
-                    echo "Não foi possível concluir a atualização!<br><br> $erro";
+                    return "Erro! Não foi possível concluir a atualização. <br>Tente novamente mais tarde!<br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -69,7 +68,7 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -83,13 +82,12 @@
                     }//FIm do if
 
                     //Se a atualização falhar...
-                    return "<br><br>Erro! Não foi possível realizar a atualização dos dados!";
+                    return "<br><br>Erro ao atualizar os dados! Verifique o código informado.";
 
                 }catch(Exception $erro){
 
                     //Se a atualização falhar...
-                    echo "Erro! Algo falhou na atualização dos dados da categoria.";
-                    echo "Não foi possível concluir a atualização!<br><br> $erro";
+                    return "Erro! Não foi possível concluir a atualização. <br>Tente novamente mais tarde!<br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -110,7 +108,7 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -124,13 +122,12 @@
                     }//FIm do if
 
                     //Se a atualização falhar...
-                    return "<br><br>Erro! Não foi possível realizar a atualização dos dados!";
+                    return "<br><br>Erro ao atualizar os dados! Verifique o código informado.";
 
                 }catch(Exception $erro){
 
                     //Se a atualização falhar...
-                    echo "Erro! Algo falhou na atualização dos dados do cliente.";
-                    echo "Não foi possível concluir a atualização!<br><br> $erro";
+                    return "Erro! Não foi possível concluir a atualização. <br>Tente novamente mais tarde!<br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -151,7 +148,7 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -165,13 +162,12 @@
                     }//FIm do if
 
                     //Se a atualização falhar...
-                    return "<br><br>Erro! Não foi possível realizar a atualização dos dados!";
+                    return "<br><br>Erro ao atualizar os dados! Verifique o código informado.";
 
                 }catch(Exception $erro){
 
                     //Se a atualização falhar...
-                    echo "Erro! Algo falhou na atualização dos dados do compra.";
-                    echo "Não foi possível concluir a atualização!<br><br> $erro";
+                    return "Erro! Não foi possível concluir a atualização. <br>Tente novamente mais tarde!<br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -192,7 +188,7 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -206,13 +202,12 @@
                     }//FIm do if
 
                     //Se a atualização falhar...
-                    return "<br><br>Erro! Não foi possível realizar a atualização dos dados!";
+                    return "<br><br>Erro ao atualizar os dados! Verifique o código informado.";
 
                 }catch(Exception $erro){
 
                     //Se a atualização falhar...
-                    echo "Erro! Algo falhou na atualização dos dados do endereço.";
-                    echo "Não foi possível concluir a atualização!<br><br> $erro";
+                    return "Erro! Não foi possível concluir a atualização. <br>Tente novamente mais tarde!<br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -233,7 +228,7 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -247,13 +242,12 @@
                     }//FIm do if
 
                     //Se a atualização falhar...
-                    return "<br><br>Erro! Não foi possível realizar a atualização dos dados!";
+                    return "<br><br>Erro ao atualizar os dados! Verifique o código informado.";
 
                 }catch(Exception $erro){
 
                     //Se a atualização falhar...
-                    echo "Erro! Algo falhou na atualização dos dados do fabricante.";
-                    echo "Não foi possível concluir a atualização!<br><br> $erro";
+                    return "Erro! Não foi possível concluir a atualização. <br>Tente novamente mais tarde!<br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -274,7 +268,7 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -283,18 +277,17 @@
                     if($result){
 
                         //Se a atualização for bem sucedida...
-                        return "<br><br>Os dados ds forma de pagamento foram atualizados com sucesso!";
+                        return "<br><br>Os dados da forma de pagamento foram atualizados com sucesso!";
 
                     }//FIm do if
 
                     //Se a atualização falhar...
-                    return "<br><br>Erro! Não foi possível realizar a atualização dos dados!";
+                    return "<br><br>Erro ao atualizar os dados! Verifique o código informado.";
 
                 }catch(Exception $erro){
 
                     //Se a atualização falhar...
-                    echo "Erro! Algo falhou na atualização dos dados da forma de pagamento.";
-                    echo "Não foi possível concluir a atualização!<br><br> $erro";
+                    return "Erro! Não foi possível concluir a atualização. <br>Tente novamente mais tarde!<br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -315,7 +308,7 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
-                    //Fechando o MySQL...
+                    //Fechando a conexão com o banco de dados...
                     mysqli_close($conn);
 
                     // ------------------------------------------------------------------------------
@@ -329,13 +322,12 @@
                     }//FIm do if
 
                     //Se a atualização falhar...
-                    return "<br><br>Erro! Não foi possível realizar a atualização dos dados!";
+                    return "<br><br>Erro ao atualizar os dados! Verifique o código informado.";
 
                 }catch(Exception $erro){
 
                     //Se a atualização falhar...
-                    echo "Erro! Algo falhou na atualização dos dados do item.";
-                    echo "Não foi possível concluir a atualização!<br><br> $erro";
+                    return "Erro! Não foi possível concluir a atualização. <br>Tente novamente mais tarde!<br><br>$erro";
 
                 }//Fim do try_catch
 

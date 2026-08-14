@@ -31,13 +31,7 @@
 
 ?>
 
-<!-- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
-
-    <?php
-        require_once '../DAO/acesso.php';
-        verificarNivel(1); // Só moderadores e admins podem acessar
-    ?>
-
+    <!-- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
     <!-- Conteúdo Principal da Página de Cadastramento do Cliente (MAIN) -->
     <main>
 
@@ -65,26 +59,26 @@
 
             <!-- Campo: Telefone do Cliente -->
             <div class="mb-3">
-                <label  class="form-label">Telefone: </label>
+                <label class="form-label">Telefone: </label>
                 <input type="text" class="form-control" name="telefone" id="telefone" placeholder="ex: (11) 92345-6789." >
             </div>
 
             <!-- Campo: E-mail do Cliente -->
             <div class="mb-3">
-                <label  class="form-label">E-mail: </label>
+                <label class="form-label">E-mail: </label>
                 <input type="email" class="form-control" name="email" id="email" placeholder="ex: beatriz@gmail.com" >
                 <div id="informacao-email" class="form-text">Nunca compartilharemos seu e-mail com mais ninguém.</div>
             </div>
 
             <!-- Campo: Tipo de Conta -->
             <div class="mb-3">
-                <label  class="form-label">Tipo: </label>
+                <label class="form-label">Tipo: </label>
                 <input type="text" class="form-control" name="tipo" id="tipo" placeholder="ex: Cliente." >
             </div>
 
             <!-- Campo: Senha do Cliente -->
             <div class="mb-3">
-                <label  class="form-label">Senha: </label>
+                <label class="form-label">Senha: </label>
                 <input type="password" class="form-control" name="senha" id="senha" minlength="10" maxlength="14">
                 <div id="carcateres-senha" class="form-text">Máx. 14 caracteres.</div>
             </div>
@@ -253,8 +247,12 @@
     </main>
     <!-- Fim do Conteúdo Principal da Página de Cadastramento do Cliente (MAIN) -->
 
+    <!-- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+    <!-- Rodapé (FOOTER) -->
     <?php
-     //Incluindo o cabeçalho...
-    include('footer.php');
+
+        //Incluindo o rodapé (footer)...
+        include('Includes/footer.php');
 
     ?>
+    <!-- Fim do Rodapé (FOOTER) -->

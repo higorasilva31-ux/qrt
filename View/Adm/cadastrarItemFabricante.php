@@ -84,7 +84,7 @@
             
             <!-- ------------------------------------------------------------------- -->
             <!-- Botão de Cadastramento do Cliente -->
-            <button type="submit" class="botao-cadastro">Registrar-se
+            <button type="submit" class="btn btn-outline-success">Registrar-se
                 <?php
 
                     //Verificando se todos os campos foram preenchidos...

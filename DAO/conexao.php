@@ -7,7 +7,8 @@
     class Conexao{
 
         //Método de Conexão
-        public function conectar(){
+        public function conectar()
+        {
             try{
 
                 //Acessando o Banco de Dados...
@@ -23,14 +24,15 @@
                 }else{
 
                     //Se a conexão ao MySQL falhar...
-                    echo "A conexão falhou!";
+                    echo "Erro! A conexão falhou.";
+                    echo "Tente novamente mais tarde.";
 
                 }//Fim da validação da conexão...
 
             }catch(Exception $erro){
 
                 //Se o acesso ao Banco de Dados falhar...
-                echo "Erro! A conexão com o banco de dados falhou!<br><br> $erro";
+                echo "Erro! A conexão com o banco de dados falhou!<br><br>$erro";
 
             }//Fim do try_catch
 

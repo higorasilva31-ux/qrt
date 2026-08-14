@@ -1,9 +1,847 @@
-.tela-escura{
-    background-color: #343a40;
-    color: white;
-    min-height: 100vh;
-    width: 100%;
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
+
+body{
+  font-family: 'Calibri', 'Helvetica', 'Arial';
+}
+
+/* #### PÁGINA INÍCIO #### */
+/* Inicialização do site */
+#preloader{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgb(102, 102, 102);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+  filter: blur(0px);
+  transition: opacity 3s ease;
+}
+
+#preloader.fade-out{
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader{
+  width: 80px;
+  height: 80px;
+  border: 4px solid #000000;
+  border-top: 4px solid #919090;
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  0% {transform: rotate(0deg);}
+  100% {transform: rotate(360deg);}
+}
+
+.text-carregando{
+  margin-top: 20px;
+  font-size: 1.2rem;
+  font-family: 'Calibri';
+  color: #ffffff;
+  opacity: 0;
+  animation: fadeInText 2.5s ease-in-out forwards;
+}
+
+@keyframes fadeInText {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes pulse{
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeLogo{
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Menu (Barra de Navegação) */
+a{
+  color: #ad8a48;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover{
+  opacity: 0.7;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-container img {
+  height: 55px;
+  margin-right: 10px;
+}
+
+.logo-container span {
+  font-size: 24px; 
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+nav{
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #f7ecda;
+  height: 8vh;
+  padding: 0 20px;
+}
+
+.menu-e-busca{
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-list{
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list li{
+  letter-spacing: 3px;
+  margin-left: 32px;
+}
+
+/* Botão Procurar */
+.procurar{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prcr{
+  width: 200px;
+  height: 30px;
+  background: transparent;
+  border: 1px solid;
+  margin-top: 13px;
+  color: #7B4F2C;
+  border-radius: 20px;
+  font-size: 16px;
+  padding: 5px 10px;
+  border-bottom-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+
+.botao{
+  width: 100px;
+  height: 40px;
+  margin-top: 13px;
+  font-size: 15px;
+  border-bottom-left-radius: 7px;
+  border-bottom-right-radius: 7px;
+  background: green;
+  border: 2px solid white;
+  color: white;
+}
+
+/* Banner */
+section{
+  padding: 2rem 9%;
+}
+
+.banner{
+  display: flex;
+  align-items: center;
+  min-height: 50vh;
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url(../imagens/desenho_instrumentos.png) no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.banner .content{
+  max-width: 50rem;
+}
+
+.banner .content h3{
+  font-size: 4rem;
+  color: #cfbea1;
+}
+
+.banner .content span{
+  font-size: 3rem;
+  color: #f7ecda;
+  padding: 1rem 0;
+  line-height: 1.5;
+}
+
+.banner .content p{
+  font-size: 1.5rem;
+  color: white;
+  padding: 1rem 0;
+  line-height: 1.5;
+}
+
+.botao-banner{
+  display: inline-block;
+  margin-top: 1rem;
+  border-radius: 5rem;
+  background: transparent;
+  color: white;
+  padding: .7rem 2.5rem;
+  cursor: pointer;
+  font-size: 1.7rem;
+  border: 2px solid white;
+}
+
+/* Conteúdo Principal do Site */
+.introducao{
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #f9f4ef;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Calibri', 'Helvetica', 'Arial';
+  color: #4b2e1d;
+  line-height: 1.6;
+}
+
+.introducao h1{
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #a0885e;
+  font-family: 'Dancing Script';
+}
+
+.introducao h2{
+  margin-top: 2rem;
+  font-size: 1.8rem;
+  color: #ad8a48;
+  text-align: center;
+}
+
+.introducao p{
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #4B2E1D;
+}
+
+.sugestoes{
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #f9f4ef;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Calibri', 'Helvetica', 'Arial';
+  color: #4b2e1d;
+  line-height: 1.6;
+}
+
+.sugestoes h2{
+  font-family: 'Dancing Script';
+  margin-top: 2rem;
+  font-size: 2rem;
+  color: #ad8a48;
+  text-align: center;
+}
+
+.sugestoes p{
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #4B2E1D;
+}
+
+.sugestoes ul{
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.sugestoes li{
+  margin-bottom: 0.8rem;
+  font-size: 1.05rem;
+  color: #4B2E1D;
+}
+.sugestoes li strong{
+  color: #ad8a48;
+}
+
+/* Sugestões de Músicas */
+.sugestoes-musica{
+  background: #f3f3f3;
+  padding: 2rem 9%;
+  text-align: center;
+}
+
+.sugestoes-musica .cabecalho{
+  font-size: 2.5rem;
+  color: #4B2E1D;
+  margin-bottom: 2rem;
+}
+
+.sugestoes-musica p{
+  font-size: 1.5rem;
+  color: #666464;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Indicação */
+.indicacao {
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: black;
+  width: 250px;
+  transition: transform 0.2s;
+}
+
+.indicacao:hover {
+  transform: scale(1.05);
+}
+
+.indicacao img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.indicacao h2 {
+  font-size: 16px;
+  margin: 10px;
+  text-align: center;
+}
+
+.indicacao-lista {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Footer */
+footer{
+  background-color: #cfbea1;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-container{
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 30px 20px;
+}
+
+.social-icons{
+  text-align: center;
+}
+
+.social-icons a{
+  text-decoration: none;
+  padding: 10px;
+  background-color: white;
+  margin: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.social-icons a i{
+  font-size: 1.8em;
+  color: black;
+  opacity: 0.9;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover{
+  background-color: #a68b6d;
+  transition: 0.5s;
+}
+
+.social-icons a:hover i{
+  color: white;
+  transition: 0.5s;
+}
+
+.footer-nav{
+  margin: 30px 0;
+}
+
+.footer-nav ul{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.footer-nav ul li a{
+  position: relative;
+  color: white;
+  margin: 20px;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: 500;
+  opacity: 0.85;
+  transition: all 0.3s ease;
+}
+
+.footer-nav ul li a::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background-color: white;
+  transition: width 0.3s ease;
+}
+
+.footer-nav ul li a:hover{
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.footer-nav ul li a:hover::after{
+  width: 100%;
+}
+
+.footer-bottom{
+  background-color: #b8a58c;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #4a3b29;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.footer-bottom p{
+  color: white;
+  margin: 0;
+}
+
+
+
+/* #### PÁGINA SOBRE NÓS ####*/
+.sobre-nos{
+  max-width: 700px;
+  margin: 3rem auto;
+  padding: 1rem 2rem;
+  background-color: #f9f4ef;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #4b3b2b;
+  text-align: center;
+}
+
+.sobre-nos h2{
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #6b4c3b;
+  position: relative;
+}
+
+.sobre-nos h2::after{
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: #6b4c3b;
+  margin: 0.5rem auto 1.5rem;
+  border-radius: 2px;
+}
+
+.sobre-nos p{
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+
+
+
+/* #### PÁGINA DE CURIOSIDADES ####*/
+.curiosidades{
+  background: #f3f3f3;
+  padding: 2rem 9%;
+  text-align: center;
+}
+
+.curiosidade{
+  max-width: 500px;
+  margin: 3rem auto;
+  padding: 1rem 2rem;
+  background-color: #f9f4ef;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #4b3b2b;
+  text-align: center;
+}
+
+/* Curiosidades Mundo da Música */
+.curiosidades .cabecalho-musica{
+  font-size: 2.5rem;
+  color: #4B2E1D;
+  margin-bottom: 2rem;
+}
+
+.curiosidades p{
+  font-size: 1.5rem;
+  color: #666464;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Curiosidades Sobre Artistas */
+.curiosidades .cabecalho-artistas{
+  font-size: 2.5rem;
+  color: #4B2E1D;
+  margin-bottom: 2rem;
+}
+
+.curiosidades p{
+  font-size: 1.5rem;
+  color: #666464;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Flashcards */
+.flashcard{
+  width: 500px;
+  height: 500px;
+  margin: 2rem auto;
+  perspective: 1000px;
+}
+
+.flashcard img{
+  width: 100%;
+  height: auto;
+}
+
+.flashcard h3{
+  margin: 10px 0 5px 0;
+  font-size: 23px;
+}
+
+.flashcard p{
+  padding: 0 10px 10px 10px;
+  font-size: 15px;
+  position: center;
+}
+
+.card-inner{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.flashcard:hover .card-inner{
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background-color: #f9f4ef;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b3b2b;
+}
+
+.card-front{
+  font-weight: bold;
+}
+
+.card-back{
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+.cards-container{
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.flashcard{
+  width: 300px;
+  height: 200px;
+  perspective: 1000px;
+}
+
+
+
+/* #### PAGINA CONTATO #### */
+/* Contate-nos */
+.contato{
+  background: #272727;
+  padding: 4rem 9%;
+  text-align: center;
+}
+
+.contato .cabecalho{
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+.contato p{
+  font-size: 1.5rem;
+  color: #666464;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contato .row{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contato .row form{
+  background:  #3b3b3b ;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contato .row form:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 1rem 2rem rgba(0,0,0,0.2);
+}
+
+.contato .row form .box{
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  color: #000000;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+  box-shadow: inset 0 0 0.2rem rgba(0,0,0,0.05);
+}
+
+.contato .row form .box:focus{
+  border-color: #4d4d4d;
+  outline: none;
+}
+
+.contato .row form textarea{
+  height: 150px;
+  resize: none;
+}
+
+.contato .row form .botao{
+  display: block;
+  width: 100%;
+  padding: 0.8rem;
+  background: #417e46;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: center;
+  box-sizing: border-box;
+  transition: background 0.3s;
+  min-height: 45px;
+  word-wrap: break-word;
+}
+
+.contato .row form .botao:hover{
+  background: #615d5d;
+}
+
+/* Review */
+.review{
+  background: #272727;
+  padding: 2rem 9%;
+  text-align: center;
+}
+
+.review .cabecalho{
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+.review .user-info h3{
+  font-family: 'Calibri', Helvetica, Arial;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.review p{
+  font-size: 1.5rem;
+  color: #666464;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.reviews-container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.review .box{
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+  padding: 2rem;
+  position: relative;
+}
+
+.review .box .stars {
+  color: #f39c12;
+}
+
+.review .box .stars2 {
+  color: #5f5f5f;
+}
+
+
+
+.review .box p{
+  color: #666464;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 1rem 0;
+}
+
+.review .box .user{
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.review .box .user img{
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review .box .user-info h3{
+  font-size: 1.2rem;
+  color: #313030;
+}
+
+.review .box .user-info span{
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.review .box .fa-quote-right{
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  font-size: 2rem;
+  color: #f39c12;
+}
+
+
+
+/* #### PÁGINA DE MÚSICA ####*/
+.musica-container{
+  max-width: 600px;
+  margin: 2rem auto;
+  background-color: #faf8f4;
+  color: #4b3b2b;
+  padding: 1rem 2rem;
+}
+
+.musica-container h1{
+  font-size: 2.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.musica-container h2{
+  font-weight: normal;
+  color: #8b6e4a;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+audio{
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.letra{
+  background-color: #f9f4ef;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.letra p{
+  margin: 0.5rem 0;
+}
+
+
+/* Fonte de Letras */
+h3{
+  font-family: 'Dancing Script', cursive;
+}
+
 
 /* Importando a fonte do Google - Montserrat */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');

@@ -10,6 +10,7 @@
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     //Classe: Excluir
     class Excluir{
+
         //Métodos de Exclusão dos Dados
             //Método de Exclusão dos Dados do Administrador (ADM)
             function excluirAdm(Conexao $conexao, int $codigo)
@@ -43,8 +44,7 @@
                 }catch(Exception $erro){
 
                     //Se algo falhar na exclusão dos dados...
-                    echo "Erro! Algo falhou na exclusão dos dados do administrador!";
-                    echo "Não foi possível excluir os dados! <br><br>$erro";
+                    return "Erro! Algo falhou na exclusão dos dados do administrador. <br>Tente novamente mais tarde! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -83,8 +83,7 @@
                 }catch(Exception $erro){
 
                     //Se algo falhar na exclusão dos dados...
-                    echo "Erro! Algo falhou na exclusão dos dados da categoria!";
-                    echo "Não foi possível excluir os dados! <br><br>$erro";
+                    return "Erro! Algo falhou na exclusão dos dados da categoria. <br>Tente novamente mais tarde! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -122,9 +121,8 @@
 
                 }catch(Exception $erro){
 
-                    //Se algo falhar na exclusão dos dados...
-                    echo "Erro! Algo falhou na exclusão dos dados do cliente!";
-                    echo "Não foi possível excluir os dados! <br><br>$erro";
+                   //Se algo falhar na exclusão dos dados...
+                    return "Erro! Algo falhou na exclusão dos dados do cliente. <br>Tente novamente mais tarde! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -163,8 +161,7 @@
                 }catch(Exception $erro){
 
                     //Se algo falhar na exclusão dos dados...
-                    echo "Erro! Algo falhou na exclusão dos dados da compra!";
-                    echo "Não foi possível excluir os dados! <br><br>$erro";
+                    return "Erro! Algo falhou na exclusão dos dados da compra. <br>Tente novamente mais tarde! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -203,8 +200,7 @@
                 }catch(Exception $erro){
 
                     //Se algo falhar na exclusão dos dados...
-                    echo "Erro! Algo falhou na exclusão dos dados do endereço!";
-                    echo "Não foi possível excluir os dados! <br><br>$erro";
+                    return "Erro! Algo falhou na exclusão dos dados do endereço. <br>Tente novamente mais tarde! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -212,7 +208,7 @@
 
             // -----------------------------------------------------------------------------------------------------------------------------------------------------
             //Método de Exclusão dos Dados do Fabricante
-            function excluirFabricante(Conexao $conexao)
+            function excluirFabricante(Conexao $conexao, int $codigo)
             {
                 try{
 
@@ -243,8 +239,7 @@
                 }catch(Exception $erro){
 
                     //Se algo falhar na exclusão dos dados...
-                    echo "Erro! Algo falhou na exclusão dos dados do fabricante!";
-                    echo "Não foi possível excluir os dados! <br><br>$erro";
+                    return "Erro! Algo falhou na exclusão dos dados do fabricante. <br>Tente novamente mais tarde! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -283,8 +278,7 @@
                 }catch(Exception $erro){
 
                     //Se algo falhar na exclusão dos dados...
-                    echo "Erro! Algo falhou na exclusão dos dados da forma de pagamento!";
-                    echo "Não foi possível excluir os dados! <br><br>$erro";
+                    return "Erro! Algo falhou na exclusão dos dados da forma de pagamento. <br>Tente novamente mais tarde! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -323,8 +317,7 @@
                 }catch(Exception $erro){
 
                     //Se algo falhar na exclusão dos dados...
-                    echo "Erro! Algo falhou na exclusão dos dados do item!";
-                    echo "Não foi possível excluir os dados! <br><br>$erro";
+                    return "Erro! Algo falhou na exclusão dos dados do item. <br>Tente novamente mais tarde! <br><br>$erro";
 
                 }//Fim do try_catch
                 

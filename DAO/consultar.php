@@ -26,10 +26,13 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
+                    //Fechando a conexão com o banco de dados...
+                    mysqli_close($conn);
+
                     // ------------------------------------------------------------------------------
 
                     //Consultando os dados no banco de dados...
-                    while($dados = mysqli_query($conn, $sql))
+                    while($dados = mysqli_fetch_Array($result))
                     {
                         //Verificando se o código informado é válido...
                         if($dados['codigo'] == $codigo)
@@ -39,20 +42,18 @@
                             return "Código: "             .$dados['codigo'].
                                    '<br>Nome: '               .$dados['nome'].
                                    '<br>Data de Nascimento: ' .$dados['dataNascimento'].
-                                   '<br>CPF: '                .$dados['cpf'];
+                                   '<br>CPF: '                .$dados['cpf'].
                                    '<br>E-mail: '             .$dados['email'].
                                    '<br>Senha: '              .$dados['senha'].
                                    '<br>Código do Endereço: ' .$dados['codigoEndereco'];
                                
-                        }//Fim da Verificação
-
+                        }//Fim da verificação
                     }//Fim do while
                     
                 }catch(Exception $erro){
 
                     //Se algo falhar na consulta dos dados...
-                    echo "Erro! Algo falhou na consulta dos dados do administrador!";
-                    echo "Não foi possível consultar os dados! <br><br>$erro";
+                    return "Erro! Algo falhou ao tentar realizar a consulta dos dados. <br>Não foi possível consultar os dados do administrador! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -73,10 +74,13 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
+                    //Fechando a conexão com o banco de dados...
+                    mysqli_close($conn);
+
                     // ------------------------------------------------------------------------------
 
                     //Consultando os dados no banco de dados...
-                    while($dados = mysqli_query($conn, $sql))
+                    while($dados = mysqli_fetch_Array($result))
                     {
                         //Verificando se o código informado é válido...
                         if($dados['codigo'] == $codigo)
@@ -88,66 +92,23 @@
                                    "<br>Descrição: "               .$dados['descricao'].
                                    "<br>Código do Administrador: " .$dados['codigoAdministrador'];
                                
-                        }//Fim da Verificação
+                        }//Fim da verificação
 
                     }//Fim do while
                     
                 }catch(Exception $erro){
 
                     //Se algo falhar na consulta dos dados...
-                    echo "Erro! Algo falhou na consulta dos dados da categoria!";
-                    echo "Não foi possível consultar os dados! <br><br>$erro";
+                    return "Erro! Algo falhou ao tentar realizar a consulta dos dados. <br>Não foi possível consultar os dados da categoria! <br><br>$erro";
 
                 }//Fim do try_catch                
 
             }//Fim do Método de Consulta dos Dados da Categoria
 
-                //Método de Consulta do Nome da Categoria
-                public function consultarNomeCategoria(Conexao $conexao, string $nome)
-                {
-                    try{
-
-                        //Abrindo a conexão com o banco de dados...
-                        $conn = $conexao->conectar();
-
-                        //Adicionando o comando de consulta dos dados...
-                        $sql = "select * from categoria";
-
-                        //Executando o comando de atualização dos dados...
-                        $result = mysqli_query($conn, $sql);
-
-                        // ------------------------------------------------------------------------------
-
-                        //Consultando os dados no banco de dados...
-                        while($dados = mysqli_query($conn, $sql))
-                        {
-                            //Verificando se o código informado é válido...
-                            if($dados['nome'] == $nome)
-                            {
-                                //Se o código informado for válido e encontrado no banco de dados...
-                                //Consultando...
-                                return "Código: "    .$dados['codigo'].
-                                       "<br>Nome: "  .$dados['nome'];
-                                
-                            }//Fim da Verificação
-
-                        }//Fim do while
-                        
-                    }catch(Exception $erro){
-
-                        //Se algo falhar na consulta dos dados...
-                        echo "Erro! Algo falhou na consulta do nome da categoria!";
-                        echo "Não foi possível consultar o nome da categoria! <br><br>$erro";
-
-                    }//Fim do try_catch                
-
-                }//Fim do Método de Consulta do Nome da Categoria
-
             // -----------------------------------------------------------------------------------------------------------------------------------------------------
             //Método de Consulta dos Dados do Cliente
             public function consultarCliente(Conexao $conexao, int $codigo)
             {
-
                 try{
 
                     //Abrindo a conexão com o banco de dados...
@@ -159,10 +120,13 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
+                    //Fechando a conexão com o banco de dados...
+                    mysqli_close($conn);
+
                     // ------------------------------------------------------------------------------
 
                     //Consultando os dados no banco de dados...
-                    while($dados = mysqli_query($conn, $sql))
+                    while($dados = mysqli_fetch_Array($result))
                     {
                         //Verificando se o código informado é válido...
                         if($dados['codigo'] == $codigo)
@@ -178,15 +142,14 @@
                                    '<br>Senha: '              .$dados['senha'].
                                    '<br>Código do Endereço: ' .$dados['codigoEndereco'];
                                
-                        }//Fim da Verificação
+                        }//Fim da verificação
 
                     }//Fim do while
                     
                 }catch(Exception $erro){
 
                     //Se algo falhar na consulta dos dados...
-                    echo "Erro! Algo falhou na consulta dos dados do cliente!";
-                    echo "Não foi possível consultar os dados! <br><br>$erro";
+                    return "Erro! Algo falhou ao tentar realizar a consulta dos dados. <br>Não foi possível consultar os dados do cliente! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -207,10 +170,13 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
+                    //Fechando a conexão com o banco de dados...
+                    mysqli_close($conn);
+
                     // ------------------------------------------------------------------------------
 
                     //Consultando os dados no banco de dados...
-                    while($dados = mysqli_query($conn, $sql))
+                    while($dados = mysqli_fetch_Array($result))
                     {
                         //Verificando se o código informado é válido...
                         if($dados['codigo'] == $codigo)
@@ -223,15 +189,14 @@
                                    '<br>Código do Item: '               .$dados['codigoItem'].
                                    '<br>Código da Forma de Pagamento: ' .$dados['codigoFormaPagamento'];
                                
-                        }//Fim da Verificação
+                        }//Fim da verificação
 
                     }//Fim do while
                     
                 }catch(Exception $erro){
 
                     //Se algo falhar na consulta dos dados...
-                    echo "Erro! Algo falhou na consulta dos dados da compra!";
-                    echo "Não foi possível consultar os dados! <br><br>$erro";
+                    return "Erro! Algo falhou ao tentar realizar a consulta dos dados. <br>Não foi possível consultar os dados da compra! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -252,10 +217,13 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
+                    //Fechando a conexão com o banco de dados...
+                    mysqli_close($conn);
+
                     // ------------------------------------------------------------------------------
 
                     //Consultando os dados no banco de dados...
-                    while($dados = mysqli_query($conn, $sql))
+                    while($dados = mysqli_fetch_Array($result))
                     {
                         //Verificando se o código informado é válido...
                         if($dados['codigo'] == $codigo)
@@ -263,22 +231,21 @@
                             //Se o código informado for válido e encontrado no banco de dados...
                             //Consultando...
                             return 'Código: '      .$dados['codigo'].
-                                   '<br>Endreço: ' .$dados['endereco'].
+                                   '<br>Endereço: ' .$dados['endereco'].
                                    '<br>CEP: '     .$dados['cep'].
                                    '<br>Número: '  .$dados['numero'].
                                    '<br>Bairro: '  .$dados['bairro'].
                                    '<br>Cidade: '  .$dados['cidade'].
                                    '<br>Estado: '  .$dados['estado'];
                                
-                        }//Fim da Verificação
+                        }//Fim da verificação
 
                     }//Fim do while
                     
                 }catch(Exception $erro){
 
                     //Se algo falhar na consulta dos dados...
-                    echo "Erro! Algo falhou na consulta dos dados do endereço!";
-                    echo "Não foi possível consultar os dados! <br><br>$erro";
+                    return "Erro! Algo falhou ao tentar realizar a consulta dos dados. <br>Não foi possível consultar os dados do endereço! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -299,10 +266,13 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
+                    //Fechando a conexão com o banco de dados...
+                    mysqli_close($conn);
+
                     // ------------------------------------------------------------------------------
 
                     //Consultando os dados no banco de dados...
-                    while($dados = mysqli_query($conn, $sql))
+                    while($dados = mysqli_fetch_Array($result))
                     {
                         //Verificando se o código informado é válido...
                         if($dados['codigo'] == $codigo)
@@ -313,17 +283,16 @@
                                    '<br>Nome: '               .$dados['nome'].
                                    '<br>CNPJ: '               .$dados['cnpj'].
                                    '<br>Data de Fabricação: ' .$dados['dataFabricacao'].
-                                   '>br>Data de Envio: '      .$dados['dataEnvio'];
+                                   '<br>Data de Envio: '      .$dados['dataEnvio'];
                                
-                        }//Fim da Verificação
+                        }//Fim da verificação
 
                     }//Fim do while
                     
                 }catch(Exception $erro){
 
                     //Se algo falhar na consulta dos dados...
-                    echo "Erro! Algo falhou na consulta dos dados do fabricante!";
-                    echo "Não foi possível consultar os dados! <br><br>$erro";
+                    return "Erro! Algo falhou ao tentar realizar a consulta dos dados. <br>Não foi possível consultar os dados do fabricante! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -344,10 +313,16 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
+                    //Executando o comando de inserção de dados...
+                    $result = mysqli_query($conn, $sql);
+
+                    //Fechando a conexão com o banco de dados...
+                    mysqli_close($conn);
+
                     // ------------------------------------------------------------------------------
 
                     //Consultando os dados no banco de dados...
-                    while($dados = mysqli_query($conn, $sql))
+                    while($dados = mysqli_fetch_Array($result))
                     {
                         //Verificando se o código informado é válido...
                         if($dados['codigo'] == $codigo)
@@ -357,15 +332,14 @@
                             return 'Código: '   .$dados['codigo'].
                                    '<br>Nome: ' .$dados['nome'];
                                
-                        }//Fim da Verificação
+                        }//Fim da verificação
 
                     }//Fim do while
                     
                 }catch(Exception $erro){
 
                     //Se algo falhar na consulta dos dados...
-                    echo "Erro! Algo falhou na consulta dos dados da forma de pagamento!";
-                    echo "Não foi possível consultar os dados! <br><br>$erro";
+                    return "Erro! Algo falhou ao tentar realizar a consulta dos dados. <br>Não foi possível consultar os dados da forma de pagamento! <br><br>$erro";
 
                 }//Fim do try_catch
 
@@ -386,10 +360,13 @@
                     //Executando o comando de atualização dos dados...
                     $result = mysqli_query($conn, $sql);
 
+                    //Fechando a conexão com o banco de dados...
+                    mysqli_close($conn);
+
                     // ------------------------------------------------------------------------------
 
                     //Consultando os dados no banco de dados...
-                    while($dados = mysqli_query($conn, $sql))
+                    while($dados = mysqli_fetch_Array($result))
                     {
                         //Verificando se o código informado é válido...
                         if($dados['codigo'] == $codigo)
@@ -398,20 +375,20 @@
                             //Consultando...
                             return 'Código: '                      .$dados['codigo'].
                                    '<br>Nome: '                    .$dados['nome'].
+                                   '<br>Imagem'                   .$dados['imagem'].
                                    '<br>Descrição: '               .$dados['descricao'].
                                    '<br>Preço: '                   .$dados['preco'].
                                    '<br>Código do Administrador: ' .$dados['codigoAdministrador'].
                                    '<br>Código do Fabricante: '    .$dados['codigoFabricante'];
                                
-                        }//Fim da Verificação
+                        }//Fim da verificação
 
                     }//Fim do while
                     
                 }catch(Exception $erro){
 
                     //Se algo falhar na consulta dos dados...
-                    echo "Erro! Algo falhou na consulta dos dados do item!";
-                    echo "Não foi possível consultar os dados! <br><br>$erro";
+                    return "Erro! Algo falhou ao tentar realizar a consulta dos dados. <br>Não foi possível consultar os dados do item! <br><br>$erro";
 
                 }//Fim do try_catch
 

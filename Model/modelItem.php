@@ -11,6 +11,7 @@
         private int $codigo;
         private string $nome;
         private string $descricao;
+        private string $imagem;
         private float $preco;
         private int $codigoAdministrador;
         private int $codigoFabricante;
@@ -23,6 +24,7 @@
             $this->codigo              = $codigo;
             $this->nome                = $nome;
             $this->descricao           = $descricao;
+            $this->imagem = $imagem;
             $this->preco               = $preco;
             $this->codigoAdministrador = $codigoAdministrador;
             $this->codigoFabricante    = $codigoFabricante;
